@@ -29,6 +29,11 @@ def validate(line):
         raise ValueError(f"anchors missing: {missing}")
     if "driveway" not in lowered:
         raise ValueError("the standoff lost its location")
+    # Eye contact plus precedent is the whole joke: a squirrel
+    # you can ignore is just wildlife, not a reason to be late.
+    assert "aggressive" in lowered and "dangerous" in lowered
+    assert line.count("squirrel") == 1, "one squirrel is enough"
+    assert len(line.split()) >= 14, "standoff needs stakes"
     return line
 
 
